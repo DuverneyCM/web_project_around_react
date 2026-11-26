@@ -1,18 +1,23 @@
-import type { CardData } from '../../../types/types.ts';
-//PopupConfig
+import type { CardData, PopupConfig } from '../../../types/types.ts';
+import ImagePopup from '../Popup/ImagePopup/ImagePopup.tsx'
 
 type CardProps = { 
   card: CardData, 
-  onImageClick: (card: CardData) => void; 
+  onImageClick: (popup: PopupConfig) => void;
 };
 
 export default function Card(props: CardProps):React.JSX.Element {
   const { name, link } = props.card;
 
+  const imageComponent:PopupConfig = { 
+    children: <ImagePopup card={props.card}/>
+  };
+  
   return (
     <li className="card">
       <img className="card__image" src={link} alt={name} 
-        onClick={() => props.onImageClick(props.card)} />
+        onClick={() => props.onImageClick(imageComponent)} />
+        
       <button
         aria-label="Eliminar tarjeta"
         className="card__delete-button"

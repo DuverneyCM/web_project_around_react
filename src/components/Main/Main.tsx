@@ -3,7 +3,6 @@ import Popup from './Popup/Popup';
 import EditProfile from './Popup/EditProfile/EditProfile.tsx'
 import EditAvatar from './Popup/EditAvatar/EditAvatar.tsx'
 import NewCard from './Popup/NewCard/NewCard.tsx'
-import ImagePopup from './Popup/ImagePopup/ImagePopup.tsx'
 import Card from './Card/Card.tsx';
 import type { PopupConfig, CardData } from '../../types/types.ts';
 import { useState } from 'react';
@@ -52,9 +51,7 @@ const cards: CardData[] = [
     createdAt: '2019-07-05T08:11:58.324Z',
   },
 ];
-
 console.log(cards);
-
 
 function Main() { 
   const [popup, setPopup] = useState<PopupConfig | null>(null); 
@@ -70,23 +67,12 @@ function Main() {
     title: 'Nuevo lugar',
     children: <NewCard />
   };
-  /*
-  const confirmationDeleteCard: PopupConfig = { 
-    title: 'Are you sure???',
-    children: <></>
-  }; //children: <ConfirmationPopup />,
-  */
-
 
   function handleOpenPopup(popup: PopupConfig): void {
     setPopup(popup);
   }
   function handleClosePopup(): void {
     setPopup(null);
-  }
-
-  function handleImageClick(card: CardData): void {
-    handleOpenPopup({ children: <ImagePopup card={card} /> });
   }
 
   return (
@@ -120,7 +106,7 @@ function Main() {
       <section className="cards page__section">
         <ul className="cards__list">
           {cards.map((card) => (
-            <Card key={card._id} card={card} onImageClick={handleImageClick} />
+            <Card key={card._id} card={card} onImageClick={handleOpenPopup} />
           ))}
         </ul>
       </section>
