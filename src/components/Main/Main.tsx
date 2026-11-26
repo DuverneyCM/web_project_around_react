@@ -115,6 +115,7 @@ function Main() {
           onClose={handleClosePopup} 
           title={popup.title}
           isOpen={popup !== null}
+          contentClassName={popup.contentClassName}
         >
           {popup.children}
         </Popup>

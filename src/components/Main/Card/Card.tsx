@@ -10,9 +10,10 @@ export default function Card(props: CardProps):React.JSX.Element {
   const { name, link } = props.card;
 
   const imageComponent:PopupConfig = { 
+    contentClassName: 'popup__content_content_image',
     children: <ImagePopup card={props.card}/>
   };
-  
+
   return (
     <li className="card">
       <img className="card__image" src={link} alt={name} 
