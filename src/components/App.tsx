@@ -2,14 +2,68 @@ import Header from './Header/Header'
 import Main from './Main/Main'
 import Footer from './Footer/Footer'
 
+import { useEffect, useState } from 'react';
+import CurrentUserContext from '../contexts/CurrentUserContext';
+import type { UserData, CardData, PopupConfig } from '../types/types.ts';
+import api from '../utils/api.ts';
+
 function App() {
+  const [currentUser, setCurrentUser] = useState<UserData | null>(null);
+  const [cards, setCards] = useState<CardData[]>([]);
+  const [popup, setPopup] = useState<PopupConfig | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const [userData, initialCards] = await Promise.all([
+          api.getUserInfo(),
+          api.getInitialCards()
+        ]);
+        setCurrentUser(userData);
+        setCards(initialCards);
+      } catch (error) {
+        console.error(error);
+      }
+    })();
+  }, []);
+
+  function handleOpenPopup(popup: PopupConfig) { setPopup(popup); }
+  function handleClosePopup() { setPopup(null); }
+
+  const handleCardLike = async (card: CardData) => {
+    const isLiked = card.isLiked;
+    try {
+      const newCard = await api.toggleLikedCard(card._id, isLiked);
+      setCards((state) => state.map((c) => c._id === card._id ? newCard : c));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const handleCardDelete = async (card: CardData) => {
+    try {
+      await api.removeCard(card._id);
+      setCards((state) => state.filter((c) => c._id !== card._id));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <>
-      <div className="page__content">
-        <Header />
-        <Main />
-        <Footer />
-      </div>
+      <CurrentUserContext.Provider value={{ currentUser }}>
+        <div className="page__content">
+          <Header />
+          <Main
+            cards={cards}
+            handleOpenPopup={handleOpenPopup}
+            handleClosePopup={handleClosePopup}
+            popup={popup}
+            handleCardLike={handleCardLike}
+            handleCardDelete={handleCardDelete}
+          />
+          <Footer />
+        </div>
+      </CurrentUserContext.Provider>
     </>
   )
 }

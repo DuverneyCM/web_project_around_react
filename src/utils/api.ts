@@ -27,16 +27,16 @@ export class Api {
     }
     return (await res.json()) as T;
   }
-  getAllCards(): Promise<CardData[]> {
+  getInitialCards(): Promise<CardData[]> {
     return this.HTTPRequest<CardData[]>("/cards", "GET");
   }
-  getMyUserInfo(): Promise<UserData> {
+  getUserInfo(): Promise<UserData> {
     return this.HTTPRequest<UserData>("/users/me", "GET");
   }
-  setMyUserInfo(data: { name: string; about: string }): Promise<UserData> {
+  setUserInfo(data: { name: string; about: string }): Promise<UserData> {
     return this.HTTPRequest<UserData>("/users/me", "PATCH", data);
   }
-  setMyAvatar(data: { avatar: string }): Promise<UserData> {
+  setAvatar(data: { avatar: string }): Promise<UserData> {
     return this.HTTPRequest<UserData>("/users/me/avatar", "PATCH", data);
   }
   addCard(data: Pick<CardData, "name" | "link">): Promise<CardData> {
@@ -49,14 +49,23 @@ export class Api {
     const method: HttpMethod = isLiked ? "DELETE" : "PUT";
     return this.HTTPRequest<CardData>(`/cards/${cardId}/likes`, method);
   }
+  addLike(cardId: string): Promise<CardData> {
+    return this.HTTPRequest<CardData>(`/cards/${cardId}/likes`, "PUT");
+  }
+  removeLike(cardId: string): Promise<CardData> {
+    return this.HTTPRequest<CardData>(`/cards/${cardId}/likes`, "DELETE");
+  }
+
 
 }
 
 const tokenApi = "ec11ff81-b061-43b7-92de-f505e22826c4";
-export const api = new Api({
+const api = new Api({
   baseUrl: "https://around-api.es.tripleten-services.com/v1",
   headers: {
     authorization: tokenApi,
     "Content-Type": "application/json"
   }
 });
+
+export default api;

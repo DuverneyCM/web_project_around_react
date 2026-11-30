@@ -41,3 +41,6 @@ export interface UserData {
   about: string;
   avatar: string;
 };
+export interface CurrentUserContextType {
+  currentUser: UserData | null;
+}
