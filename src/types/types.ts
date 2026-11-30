@@ -43,4 +43,5 @@ export interface UserData {
 };
 export interface CurrentUserContextType {
   currentUser: UserData | null;
-}
+  handleUpdateUser: (data: ProfileFormValues) => Promise<void>;
+};

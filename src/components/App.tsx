@@ -4,7 +4,7 @@ import Footer from './Footer/Footer'
 
 import { useEffect, useState } from 'react';
 import CurrentUserContext from '../contexts/CurrentUserContext';
-import type { UserData, CardData, PopupConfig } from '../types/types.ts';
+import type { UserData, CardData, PopupConfig, ProfileFormValues } from '../types/types.ts';
 import api from '../utils/api.ts';
 
 function App() {
@@ -48,9 +48,19 @@ function App() {
     }
   };
 
+  const handleUpdateUser = async (data: ProfileFormValues) => {
+    try {
+      const userData = await api.setUserInfo({name: data.title, about: data.description})
+      setCurrentUser(userData);
+      handleClosePopup();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   return (
     <>
-      <CurrentUserContext.Provider value={{ currentUser }}>
+      <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser }}>
         <div className="page__content">
           <Header />
           <Main
