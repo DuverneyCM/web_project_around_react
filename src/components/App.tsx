@@ -4,7 +4,7 @@ import Footer from './Footer/Footer'
 
 import { useEffect, useState } from 'react';
 import CurrentUserContext from '../contexts/CurrentUserContext';
-import type { UserData, CardData, PopupConfig, ProfileFormValues } from '../types/types.ts';
+import type { UserData, CardData, PopupConfig, ProfileFormValues, AvatarFormValues } from '../types/types.ts';
 import api from '../utils/api.ts';
 
 function App() {
@@ -58,9 +58,19 @@ function App() {
     }
   }
 
+  const handleUpdateAvatar = async (data: AvatarFormValues) => {
+    try {
+      const avatar = await api.setAvatar(data)
+      setCurrentUser(avatar);
+      handleClosePopup();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   return (
     <>
-      <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser }}>
+      <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar }}>
         <div className="page__content">
           <Header />
           <Main
