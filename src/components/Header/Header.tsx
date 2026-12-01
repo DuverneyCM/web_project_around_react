@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import logo from '../../images/logo.svg';
 
 function Header() { return (
@@ -10,4 +11,4 @@ function Header() { return (
   </header>
 )}
 
-export default Header
+export default memo(Header)
