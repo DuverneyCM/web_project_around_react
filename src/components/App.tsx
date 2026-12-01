@@ -2,7 +2,7 @@ import Header from './Header/Header'
 import Main from './Main/Main'
 import Footer from './Footer/Footer'
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import CurrentUserContext from '../contexts/CurrentUserContext';
 import type { PopupConfig } from '../interfaces/ModalData.ts';
 import type {UserData, ProfileFormValues, AvatarFormValues } from '../interfaces/UserData.ts';
@@ -30,13 +30,13 @@ function App() {
     })();
   }, []);
 
-  function handleOpenPopup(popup: PopupConfig) { 
+  const handleOpenPopup = useCallback((popup: PopupConfig) => { 
     setPopup(popup); 
-  }
-  function handleClosePopup() { 
+  }, []);
+  const handleClosePopup = useCallback(() => { 
     setPopup(null); 
-  }
-  const handleCardLike = async (card: CardData) => {
+  }, []);
+  const handleCardLike = useCallback(async (card: CardData) => {
     const isLiked = card.isLiked;
     try {
       const newCard = await api.toggleLikedCard(card._id, isLiked);
@@ -44,8 +44,8 @@ function App() {
     } catch (error) {
       console.error(error);
     }
-  };
-  const handleCardDelete = async (card: CardData) => {
+  }, []);
+  const handleCardDelete = useCallback(async (card: CardData) => {
     try {
       await api.removeCard(card._id);
       setCards((state) => state.filter((c) => c._id !== card._id));
@@ -53,7 +53,7 @@ function App() {
     } catch (error) {
       console.error(error);
     }
-  };
+  }, [handleClosePopup]);
   const handleUpdateUser = async (data: ProfileFormValues) => {
     try {
       const userData = await api.setUserInfo({name: data.title, about: data.description})

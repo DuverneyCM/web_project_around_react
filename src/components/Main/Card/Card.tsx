@@ -1,15 +1,16 @@
 import type { CardData } from '../../../interfaces/CardData.ts';
 import type { PopupConfig } from '../../../interfaces/ModalData.ts';
+import { memo } from 'react';
 import ImagePopup from '../Popup/ImagePopup/ImagePopup.tsx'
 
 type CardProps = { 
   card: CardData, 
   onImageClick: (popup: PopupConfig) => void;
   handleCardLike: (card: CardData) => Promise<void>;
-  handleCardDelete: () => void;
+  onDeleteButtonClick: (card: CardData) => void;
 };
 
-export default function Card(props: CardProps):React.JSX.Element {
+function Card(props: CardProps):React.JSX.Element {
   const { name, link } = props.card;
 
   const imageComponent:PopupConfig = {
@@ -31,7 +32,7 @@ export default function Card(props: CardProps):React.JSX.Element {
         aria-label="Eliminar tarjeta"
         className="card__delete-button"
         type="button"
-        onClick={props.handleCardDelete}
+        onClick={() => props.onDeleteButtonClick(props.card)}
       ></button>
       <div className="card__description">
         <h2 className="card__title">{name}</h2>
@@ -45,3 +46,5 @@ export default function Card(props: CardProps):React.JSX.Element {
     </li>
   )
 }
+
+export default memo(Card)

@@ -6,7 +6,7 @@ import RemoveCard from './Popup/RemoveCard/RemoveCard.tsx'
 import Card from './Card/Card.tsx';
 import type { PopupConfig } from '../../interfaces/ModalData.ts';
 import type { CardData } from '../../interfaces/CardData.ts';
-import { useContext } from 'react';
+import { useCallback, useContext } from 'react';
 import CurrentUserContext from '../../contexts/CurrentUserContext';
 
 type MainProps = {
@@ -37,13 +37,13 @@ function Main({ cards, handleOpenPopup, handleClosePopup, popup, handleCardLike,
     children: <NewCard />
   };
 
-  function formConfirmationDeleteCard(card: CardData): PopupConfig {
-    return {
+  const handleDeleteCardRequest = useCallback((card: CardData) => {
+    handleOpenPopup({
       id: 'confirmation-popup',
       title: '¿Estás seguro?',
       children: <RemoveCard onConfirm={() => handleCardDelete(card)} />,
-    };
-  }
+    });
+  }, [handleCardDelete, handleOpenPopup]);
 
   return (
     <main className="content">
@@ -81,9 +81,7 @@ function Main({ cards, handleOpenPopup, handleClosePopup, popup, handleCardLike,
               card={card} 
               onImageClick={handleOpenPopup}
               handleCardLike={handleCardLike}
-              handleCardDelete={() =>
-                handleOpenPopup(formConfirmationDeleteCard(card))
-              }
+              onDeleteButtonClick={handleDeleteCardRequest}
             />
           ))}
         </ul>
