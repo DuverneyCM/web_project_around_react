@@ -7,7 +7,6 @@ type PopupProps = {
 };
 
 export default function Popup(props: PopupProps): React.JSX.Element {
-  //los hijos son el contenido de la ventana emergente
   const {title, children, onClose, isOpen, contentClassName} = props;
   return (
     <div className={`popup ${isOpen ? 'popup_is-opened' : ''}`}>

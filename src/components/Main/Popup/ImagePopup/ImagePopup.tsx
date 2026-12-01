@@ -1,4 +1,4 @@
-import type { CardData } from '../../../../types/types.ts';
+import type { CardData } from '../../../../interfaces/CardData.ts';
 
 type CardProps = { card: CardData };
 

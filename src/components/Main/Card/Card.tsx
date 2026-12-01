@@ -1,4 +1,5 @@
-import type { CardData, PopupConfig } from '../../../types/types.ts';
+import type { CardData } from '../../../interfaces/CardData.ts';
+import type { PopupConfig } from '../../../interfaces/ModalData.ts';
 import ImagePopup from '../Popup/ImagePopup/ImagePopup.tsx'
 
 type CardProps = { 
@@ -11,7 +12,8 @@ type CardProps = {
 export default function Card(props: CardProps):React.JSX.Element {
   const { name, link } = props.card;
 
-  const imageComponent:PopupConfig = { 
+  const imageComponent:PopupConfig = {
+    id: 'preview-image', 
     contentClassName: 'popup__content_content_image',
     children: <ImagePopup card={props.card}/>
   };

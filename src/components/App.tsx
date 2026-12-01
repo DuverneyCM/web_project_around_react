@@ -4,7 +4,10 @@ import Footer from './Footer/Footer'
 
 import { useEffect, useState } from 'react';
 import CurrentUserContext from '../contexts/CurrentUserContext';
-import type { UserData, CardData, PopupConfig, ProfileFormValues, AvatarFormValues, CardFormValues } from '../types/types.ts';
+import type { PopupConfig } from '../interfaces/ModalData.ts';
+import type {UserData, ProfileFormValues, AvatarFormValues } from '../interfaces/UserData.ts';
+import type {CardData, CardFormValues} from '../interfaces/CardData.ts';
+
 import api from '../utils/api.ts';
 
 function App() {
@@ -27,9 +30,12 @@ function App() {
     })();
   }, []);
 
-  function handleOpenPopup(popup: PopupConfig) { setPopup(popup); }
-  function handleClosePopup() { setPopup(null); }
-
+  function handleOpenPopup(popup: PopupConfig) { 
+    setPopup(popup); 
+  }
+  function handleClosePopup() { 
+    setPopup(null); 
+  }
   const handleCardLike = async (card: CardData) => {
     const isLiked = card.isLiked;
     try {
@@ -47,7 +53,6 @@ function App() {
       console.error(error);
     }
   };
-
   const handleUpdateUser = async (data: ProfileFormValues) => {
     try {
       const userData = await api.setUserInfo({name: data.title, about: data.description})
@@ -57,7 +62,6 @@ function App() {
       console.error(error);
     }
   }
-
   const handleUpdateAvatar = async (data: AvatarFormValues) => {
     try {
       const avatar = await api.setAvatar(data)
@@ -67,7 +71,6 @@ function App() {
       console.error(error);
     }
   }
-
   const handleAddPlaceSubmit = async (data: CardFormValues) => {
     try {
       const newCard = await api.addCard(data)

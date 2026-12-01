@@ -1,6 +1,9 @@
-import type { CardData, UserData, HttpMethod } from "../types/types.js";
+import type {CardData} from "../interfaces/CardData.js";
+import type {UserData} from "../interfaces/UserData.js";
 
-export interface apiOptions {
+
+type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
+interface apiOptions {
   baseUrl: string;
   headers: {
     authorization: string;

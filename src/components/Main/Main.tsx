@@ -3,7 +3,8 @@ import EditProfile from './Popup/EditProfile/EditProfile.tsx'
 import EditAvatar from './Popup/EditAvatar/EditAvatar.tsx'
 import NewCard from './Popup/NewCard/NewCard.tsx'
 import Card from './Card/Card.tsx';
-import type { PopupConfig, CardData } from '../../types/types.ts';
+import type { PopupConfig } from '../../interfaces/ModalData.ts';
+import type { CardData } from '../../interfaces/CardData.ts';
 import { useContext } from 'react';
 import CurrentUserContext from '../../contexts/CurrentUserContext';
 
@@ -20,14 +21,17 @@ function Main({ cards, handleOpenPopup, handleClosePopup, popup, handleCardLike,
   const { currentUser } = useContext(CurrentUserContext);
 
   const formEditProfileInfo: PopupConfig = { 
+    id: 'update-userInfo',
     title: 'Editar Perfil',
     children: <EditProfile />
   };
   const formUpdateAvatar: PopupConfig = { 
+    id: 'update-avatar',
     title: 'Cambiar foto de perfil',
     children: <EditAvatar />
   };
   const formAddNewCard: PopupConfig = { 
+    id: 'add-cards',
     title: 'Nuevo lugar',
     children: <NewCard />
   };
