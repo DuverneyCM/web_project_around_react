@@ -2,7 +2,7 @@ import Header from './Header/Header'
 import Main from './Main/Main'
 import Footer from './Footer/Footer'
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import CurrentUserContext from '../contexts/CurrentUserContext';
 import type { PopupConfig } from '../interfaces/ModalData.ts';
 import type {UserData, ProfileFormValues, AvatarFormValues } from '../interfaces/UserData.ts';
@@ -54,7 +54,7 @@ function App() {
       console.error(error);
     }
   }, [handleClosePopup]);
-  const handleUpdateUser = async (data: ProfileFormValues) => {
+  const handleUpdateUser = useCallback(async (data: ProfileFormValues) => {
     try {
       const userData = await api.setUserInfo({name: data.title, about: data.description})
       setCurrentUser(userData);
@@ -62,8 +62,8 @@ function App() {
     } catch (error) {
       console.error(error);
     }
-  }
-  const handleUpdateAvatar = async (data: AvatarFormValues) => {
+  }, [handleClosePopup]);
+  const handleUpdateAvatar = useCallback(async (data: AvatarFormValues) => {
     try {
       const avatar = await api.setAvatar(data)
       setCurrentUser(avatar);
@@ -71,8 +71,8 @@ function App() {
     } catch (error) {
       console.error(error);
     }
-  }
-  const handleAddPlaceSubmit = async (data: CardFormValues) => {
+  }, [handleClosePopup]);
+  const handleAddPlaceSubmit = useCallback(async (data: CardFormValues) => {
     try {
       const newCard = await api.addCard(data)
       setCards((state) => [newCard, ...state]);
@@ -80,11 +80,18 @@ function App() {
     } catch (error) {
       console.error(error);
     }
-  }
+  }, [handleClosePopup]);
+
+  const currentUserContextValue = useMemo(() => ({
+    currentUser,
+    handleUpdateUser,
+    handleUpdateAvatar,
+    handleAddPlaceSubmit,
+  }), [currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit]);
 
   return (
     <>
-      <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit }}>
+      <CurrentUserContext.Provider value={currentUserContextValue}>
         <div className="page__content">
           <Header />
           <Main
