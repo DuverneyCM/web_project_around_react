@@ -1,10 +1,12 @@
 import { useState, useContext } from 'react'; 
 import CurrentUserContext from '../../../../contexts/CurrentUserContext'; 
+import useFormValidation from '../../../../hooks/useFormValidation';
 
 export default function EditProfile() {
   const { currentUser, handleUpdateUser } = useContext(CurrentUserContext);
   const [title, setTitle] = useState(currentUser?.name || '');
   const [description, setDescription] = useState(currentUser?.about || '');
+  const { formRef, errors, isValid, handleInputChange } = useFormValidation();
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -12,12 +14,15 @@ export default function EditProfile() {
   };
 
   return (
-    <form className="popup__form" onSubmit={handleSubmit}>
+    <form ref={formRef} className="popup__form" onSubmit={handleSubmit}>
       <label className="popup__field" htmlFor="edit-profile-form__name">
         <input
           value={title}
-          onChange={(e) => setTitle(e.target.value)} 
-          className="popup__input popup__input_type_name"
+          onChange={(e) => {
+            setTitle(e.target.value);
+            handleInputChange(e);
+          }}
+          className={`popup__input popup__input_type_name ${errors.title ? 'popup__input_type_error' : ''}`}
           id="edit-profile-form__name"
           name="title"
           placeholder="Nombre"
@@ -25,15 +30,20 @@ export default function EditProfile() {
           minLength={2}
           maxLength={40}
           required
+          aria-invalid={Boolean(errors.title)}
+          aria-describedby="edit-profile-form__name-error"
       /></label>
-      <span className="popup__error" id="edit-profile-form__name-error"
-        >Por favor, rellena este campo
+      <span className={`popup__error ${errors.title ? 'popup__error_visible' : ''}`} id="edit-profile-form__name-error">
+        {errors.title}
       </span>
       <label className="popup__field" htmlFor="edit-profile-form__description">
         <input
           value={description}
-          onChange={(e) => setDescription(e.target.value)} 
-          className="popup__input popup__input_type_description"
+          onChange={(e) => {
+            setDescription(e.target.value);
+            handleInputChange(e);
+          }}
+          className={`popup__input popup__input_type_description ${errors.description ? 'popup__input_type_error' : ''}`}
           id="edit-profile-form__description"
           name="description"
           placeholder="Acerca de mí"
@@ -41,11 +51,13 @@ export default function EditProfile() {
           minLength={2}
           maxLength={200}
           required
+          aria-invalid={Boolean(errors.description)}
+          aria-describedby="edit-profile-form__description-error"
       /></label>
-      <span className="popup__error" id="edit-profile-form__description-error"
-        >Por favor, introduce una dirección web
+      <span className={`popup__error ${errors.description ? 'popup__error_visible' : ''}`} id="edit-profile-form__description-error">
+        {errors.description}
       </span>
-      <button className="button popup__button" type="submit">Guardar</button>
+      <button className="button popup__button" type="submit" disabled={!isValid}>Guardar</button>
     </form>
   )
 }
