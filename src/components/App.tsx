@@ -4,7 +4,7 @@ import Footer from './Footer/Footer'
 
 import { useEffect, useState } from 'react';
 import CurrentUserContext from '../contexts/CurrentUserContext';
-import type { UserData, CardData, PopupConfig, ProfileFormValues, AvatarFormValues } from '../types/types.ts';
+import type { UserData, CardData, PopupConfig, ProfileFormValues, AvatarFormValues, CardFormValues } from '../types/types.ts';
 import api from '../utils/api.ts';
 
 function App() {
@@ -68,9 +68,19 @@ function App() {
     }
   }
 
+  const handleAddPlaceSubmit = async (data: CardFormValues) => {
+    try {
+      const newCard = await api.addCard(data)
+      setCards((state) => [newCard, ...state]);
+      handleClosePopup();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   return (
     <>
-      <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar }}>
+      <CurrentUserContext.Provider value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit }}>
         <div className="page__content">
           <Header />
           <Main

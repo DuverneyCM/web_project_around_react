@@ -45,4 +45,5 @@ export interface CurrentUserContextType {
   currentUser: UserData | null;
   handleUpdateUser: (data: ProfileFormValues) => Promise<void>;
   handleUpdateAvatar: (data: AvatarFormValues) => Promise<void>;
+  handleAddPlaceSubmit: (data: CardFormValues) => Promise<void>;
 };
