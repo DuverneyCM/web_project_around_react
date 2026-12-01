@@ -2,6 +2,7 @@ import Popup from './Popup/Popup';
 import EditProfile from './Popup/EditProfile/EditProfile.tsx'
 import EditAvatar from './Popup/EditAvatar/EditAvatar.tsx'
 import NewCard from './Popup/NewCard/NewCard.tsx'
+import RemoveCard from './Popup/RemoveCard/RemoveCard.tsx'
 import Card from './Card/Card.tsx';
 import type { PopupConfig } from '../../interfaces/ModalData.ts';
 import type { CardData } from '../../interfaces/CardData.ts';
@@ -35,6 +36,14 @@ function Main({ cards, handleOpenPopup, handleClosePopup, popup, handleCardLike,
     title: 'Nuevo lugar',
     children: <NewCard />
   };
+
+  function formConfirmationDeleteCard(card: CardData): PopupConfig {
+    return {
+      id: 'confirmation-popup',
+      title: '¿Estás seguro?',
+      children: <RemoveCard onConfirm={() => handleCardDelete(card)} />,
+    };
+  }
 
   return (
     <main className="content">
@@ -72,13 +81,16 @@ function Main({ cards, handleOpenPopup, handleClosePopup, popup, handleCardLike,
               card={card} 
               onImageClick={handleOpenPopup}
               handleCardLike={handleCardLike}
-              handleCardDelete={handleCardDelete}
+              handleCardDelete={() =>
+                handleOpenPopup(formConfirmationDeleteCard(card))
+              }
             />
           ))}
         </ul>
       </section>
       {popup && (
         <Popup 
+          id={popup.id}
           onClose={handleClosePopup} 
           title={popup.title}
           isOpen={popup !== null}

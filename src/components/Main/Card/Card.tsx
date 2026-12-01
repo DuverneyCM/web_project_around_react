@@ -6,7 +6,7 @@ type CardProps = {
   card: CardData, 
   onImageClick: (popup: PopupConfig) => void;
   handleCardLike: (card: CardData) => Promise<void>;
-  handleCardDelete: (card: CardData) => Promise<void>;
+  handleCardDelete: () => void;
 };
 
 export default function Card(props: CardProps):React.JSX.Element {
@@ -31,7 +31,7 @@ export default function Card(props: CardProps):React.JSX.Element {
         aria-label="Eliminar tarjeta"
         className="card__delete-button"
         type="button"
-        onClick={() => props.handleCardDelete(props.card)}
+        onClick={props.handleCardDelete}
       ></button>
       <div className="card__description">
         <h2 className="card__title">{name}</h2>

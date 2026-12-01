@@ -1,4 +1,5 @@
 type PopupProps = {
+  id?: string;
   title?: string;
   children: React.ReactNode;
   onClose: () => void;
@@ -7,9 +8,9 @@ type PopupProps = {
 };
 
 export default function Popup(props: PopupProps): React.JSX.Element {
-  const {title, children, onClose, isOpen, contentClassName} = props;
+  const {id, title, children, onClose, isOpen, contentClassName} = props;
   return (
-    <div className={`popup ${isOpen ? 'popup_is-opened' : ''}`}>
+    <div id={id} className={`popup ${isOpen ? 'popup_is-opened' : ''}`}>
       <div className={`popup__content ${contentClassName ?? ''}`}>
         <button
           aria-label="Cerrar ventana emergente"
